@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Homestay registration compliance wizard · Open MSME</title>
+  <meta name="description" content="A state-aware checklist for new homestay, B&amp;B and small-hotel owners in India — Udyam, the GST threshold decision, state tourism registration, trade and fire licences, and Form III foreigner reporting, with the rule behind each. Free, offline, your data stays in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Homestay registration compliance wizard · Open MSME">
+  <meta property="og:description" content="A state-aware registration checklist for homestay and small-hotel owners in India, with the rule behind every item.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">homestay compliance</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Tourism · India</div>
+        <h1>Homestay registration compliance wizard</h1>
+        <p class="lede">Answer a few questions about your property and get a personalised checklist of the registrations and licences that apply — Udyam, GST, your state's homestay scheme, trade and fire licences, and foreigner reporting — each with the rule behind it. Nothing leaves your browser.</p>
+        <div class="who">
+          <span class="pill">New &amp; informal homestay owners</span>
+          <span class="pill">Bed-and-breakfast &amp; small hotels</span>
+          <span class="pill reg">Rules shown, not guaranteed</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="card" aria-labelledby="h-inputs">
+        <h2 id="h-inputs">Tell us about your property</h2>
+        <div class="row2">
+          <div class="field">
+            <label for="bizName">Property name</label>
+            <div class="inp"><input type="text" id="bizName" autocomplete="off" placeholder="e.g. Hill View Homestay"></div>
+          </div>
+          <div class="field">
+            <label for="ownerName">Proprietor name</label>
+            <div class="inp"><input type="text" id="ownerName" autocomplete="off" placeholder="e.g. A. Rao"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address">Property address</label>
+          <div class="inp"><input type="text" id="address" autocomplete="off" placeholder="Street, town / city, PIN"></div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="state">State / UT</label>
+            <div class="inp"><select id="state"><option value="">— select your state —</option></select></div>
+          </div>
+          <div class="field">
+            <label for="type">Property type</label>
+            <div class="inp"><select id="type">
+              <option value="homestay">Homestay</option>
+              <option value="bnb">Bed &amp; breakfast</option>
+              <option value="hotel">Small hotel / guest house</option>
+            </select></div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="rooms">Let-able rooms</label>
+            <div class="inp"><input type="number" id="rooms" min="0" step="1" inputmode="numeric" placeholder="e.g. 4"></div>
+          </div>
+          <div class="field">
+            <label for="turnover">Annual turnover <span class="hint">₹ / year</span></label>
+            <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="turnover" inputmode="numeric" autocomplete="off" placeholder="e.g. 18,00,000"></div>
+            <p class="err" id="turnover-err" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="investment">Investment in plant, equipment &amp; furniture <span class="hint">₹, optional</span></label>
+            <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="investment" inputmode="numeric" autocomplete="off" placeholder="for your MSME size"></div>
+            <p class="err" id="investment-err" role="alert" hidden></p>
+          </div>
+          <div class="field">
+            <label for="food">Do you serve food to guests?</label>
+            <div class="inp"><select id="food">
+              <option value="">— select —</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select></div>
+          </div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label for="foreign">Will you host foreign nationals or OCI cardholders?</label>
+            <div class="inp"><select id="foreign">
+              <option value="">— select —</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select></div>
+          </div>
+          <div class="field">
+            <label for="ota">Do you list on an OTA (Booking, Airbnb, MMT…)?</label>
+            <div class="inp"><select id="ota">
+              <option value="">— select —</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select></div>
+          </div>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="reset" type="button">Clear all</button>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-list">
+        <div class="list-head">
+          <h2 id="h-list">Your checklist</h2>
+          <span class="draft-stamp">DRAFT — verify each item</span>
+        </div>
+        <p class="muted" id="list-intro">This is a to-do list, not proof of compliance. Each card shows the rule it comes from. Items marked <b>check current rules</b> use a figure your state or city sets — confirm it before you rely on it.</p>
+        <div id="checklist" class="checklist"></div>
+      </section>
+
+      <section class="card" aria-labelledby="h-fees">
+        <h2 id="h-fees">Fees you'll pay</h2>
+        <p class="muted">These fees are set by your state and local body and change often. The tool does <b>not</b> ship any fee figure — enter the amount from the official page for your area. The total sums only what you have entered.</p>
+        <div class="fees" id="fees"></div>
+        <table class="breakdown" aria-label="Fee total">
+          <tbody>
+            <tr class="total"><td>Total of fees you entered</td><td class="num" id="fee-total">—</td></tr>
+            <tr class="sub"><td id="fee-unver-label">Fees that apply but you haven't entered</td><td class="num" id="fee-unver">—</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="h-decl">
+        <h2 id="h-decl">Self-declaration draft</h2>
+        <p class="muted">A working draft you can edit, print and attach while you apply. It is <b>this tool's own wording</b>, not a prescribed government form — check it against the current form of each authority before you sign or file.</p>
+        <textarea id="declaration" class="decl" rows="16" spellcheck="false" aria-label="Self-declaration draft" tabindex="0"></textarea>
+        <div class="btnrow">
+          <button class="btn primary" id="print" type="button">Print / Save PDF</button>
+          <button class="btn ghost" id="copy" type="button">Copy declaration</button>
+          <span class="copied" id="copied" hidden>Copied</span>
+        </div>
+      </section>
+
+      <section class="prose">
+        <h2>How this wizard works</h2>
+        <p>You answer a few questions; the wizard turns them into a checklist using rules that are written down below. It never files anything for you and never sends your answers anywhere — everything runs in this page on your device.</p>
+        <p><strong>Udyam (MSME)</strong> registration is free and online, and classifies you as micro, small or medium by investment and turnover (limits revised 1 April 2025). <strong>GST</strong> registration is mandatory for a service supplier whose yearly turnover <em>exceeds</em> ₹20 lakh — or ₹10 lakh in the four special-category states of Manipur, Mizoram, Nagaland and Tripura (CGST Act, section 22). Below that it is optional. Listing on an OTA, or supplying across state lines, can change this — so it is flagged, not decided for you.</p>
+        <p><strong>State homestay / B&amp;B registration</strong> is run by each state's tourism department, with its own fee and room norms. The central <strong>NIDHI+</strong> portal no longer takes homestay classification for Andhra Pradesh, Karnataka, Puducherry, Tamil Nadu, Kerala and Telangana (and B&amp;B for the first four), so owners there use the state scheme. <strong>Form III</strong> replaced the old Form C from 1 September 2025: anyone giving a foreigner — including an OCI cardholder — a place to stay must report arrival within 24 hours and departure within 24 hours, and keep the guest record for at least a year.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>The tool treats a homestay as a <strong>supplier of services</strong> for the GST threshold, so the ₹20 lakh / ₹10 lakh service limit applies, not the ₹40 lakh goods limit. Liability is read as turnover <em>exceeding</em> the limit, in line with section 22.</p>
+          <p>Amounts are held in whole paise and never as decimals in binary — a typed ₹20,00,000 is read as exactly ₹20,00,000. The amount box accepts Indian grouping (1,00,000) or international grouping (100,000); anything else is refused with a message rather than silently misread.</p>
+          <p>Trade-licence, fire-NOC and state homestay fees, and fire-NOC room thresholds, are set locally and differ everywhere, so the tool ships none of them: it marks each <strong>check current rules</strong> and asks you to enter the figure from your own authority.</p>
+          <p>The MSME medium-enterprise investment ceiling (₹125 crore) is from secondary reports and is marked unverified; confirm it against the gazette notification if it matters to you.</p>
+        </details>
+
+        <div class="note">A planning aid, not legal advice or a compliance certificate. Confirm every rule, fee and deadline with the relevant authority before you apply or file. Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/rules.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
