@@ -46,7 +46,8 @@
 .chip.c-voluntary { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
 .chip.c-answer-needed { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 40%, var(--line)); }
 .chip.c-not-required { color: var(--ink-3); }
-.chip.c-unverified { color: var(--warn); border-color: var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--surface)); }
+/* solid warn chip: --accent-ink is #fff in light, dark ink in dark — both pass AA on --warn */
+.chip.c-unverified { color: var(--accent-ink); border-color: var(--warn); background: var(--warn); }
 
 /* fees */
 .fees { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 14px 0 18px; }
