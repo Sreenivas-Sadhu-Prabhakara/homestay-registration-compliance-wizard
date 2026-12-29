@@ -75,7 +75,10 @@ node --test
 - State schemes, fees, thresholds and deadlines **change**. Confirm every figure against the
   authority named on its card before you rely on it. `law_check` for this tool was verified on
   22 December 2026; later changes are yours to check.
-- Your answers are **not saved** — they live only in the open page, and nothing is sent anywhere.
-  The only thing stored is your light/dark theme choice.
+- Your answers are saved **only in this browser** (its `localStorage`), so they survive a reload
+  while you look up fees on official pages. Nothing is ever sent anywhere. Anyone who can use this
+  browser profile on this computer can read what you entered — including your property name and
+  address — so clear it with **Clear all** on a shared machine. Your light/dark theme choice is the
+  only other thing stored.
 
 MIT licensed.

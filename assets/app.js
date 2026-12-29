@@ -12,6 +12,29 @@
   var FEE_IDS = ["homestay", "trade", "fire"]; // the fee-bearing checklist items
   var fees = { homestay: "", trade: "", fire: "" };
 
+  // Persistence: keep the operator's answers across a reload (they tab away to
+  // official fee pages and come back). Local to this browser only — the UI and
+  // README say so; nothing is sent anywhere. Typed strings are stored verbatim
+  // and read back through the same parser, so no figure is reshaped on restore.
+  var SAVE_KEY = "hrcw-v1";
+  var SAVE_IDS = ["bizName", "ownerName", "address", "state", "type", "rooms", "turnover", "investment", "food", "foreign", "ota"];
+  function save() {
+    try {
+      var data = { fees: fees };
+      SAVE_IDS.forEach(function (id) { data[id] = $(id).value; });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    } catch (e) { /* storage unavailable / full: keep working without it */ }
+  }
+  function restore() {
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { data = null; }
+    if (!data || typeof data !== "object") return; // missing or damaged -> start clean, never crash
+    SAVE_IDS.forEach(function (id) { if (typeof data[id] === "string") $(id).value = data[id]; });
+    if (data.fees && typeof data.fees === "object") {
+      FEE_IDS.forEach(function (k) { if (typeof data.fees[k] === "string") fees[k] = data.fees[k]; });
+    }
+  }
+
   // Populate the state picker (explicit value on every option).
   var stateSel = $("state");
   R.states.forEach(function (name) {
@@ -172,7 +195,7 @@
       feeErrEls[id] = err;
       row.appendChild(err);
 
-      input.addEventListener("input", function () { fees[id] = input.value; recomputeFeeTotal(); });
+      input.addEventListener("input", function () { fees[id] = input.value; recomputeFeeTotal(); save(); });
       box.appendChild(row);
     });
     recomputeFeeTotal();
@@ -200,6 +223,7 @@
     renderChecklist(answers, items);
     buildFeeRows(items);
     $("declaration").value = E.buildDeclaration(answers);
+    save();
   }
 
   // Wire every control to re-render.
@@ -223,6 +247,8 @@
     window.getSelection().removeAllRanges();
   });
 
+  // "Clear all" also clears the saved copy: reset the fields, then render() saves
+  // the now-empty state over the old one.
   $("reset").addEventListener("click", function () {
     ["bizName", "ownerName", "address", "rooms", "turnover", "investment"].forEach(function (id) { $(id).value = ""; });
     ["state", "food", "foreign", "ota"].forEach(function (id) { $(id).value = ""; });
@@ -232,5 +258,6 @@
     render();
   });
 
+  restore();
   render();
 })();
